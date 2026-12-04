@@ -1,0 +1,879 @@
+/* ZX · Procesos — estilos compartidos (paleta de marca Zubex) */
+
+:root {
+  --zx-primario: #0D18A8;
+  --zx-secundario: #227EF6;
+  --zx-exito: #166534;
+  --zx-peligro: #991b1b;
+  --zx-fondo: #f8fafc;
+  --zx-fondo-azul: #dbeafe;
+  --zx-texto: #0f172a;
+  --zx-texto-suave: #475569;
+  --zx-borde: #e2e8f0;
+  --zx-blanco: #ffffff;
+  --zx-radio: 10px;
+  --zx-borde-fuerte: #b6c2d4;
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+/* ---------- Modo noche ---------- */
+html[data-tema="oscuro"] {
+  --zx-primario: #5b7cfa;
+  --zx-secundario: #4da3ff;
+  --zx-exito: #4ade80;
+  --zx-peligro: #f87171;
+  --zx-fondo: #0f172a;
+  --zx-fondo-azul: #1e2a4a;
+  --zx-texto: #e2e8f0;
+  --zx-texto-suave: #94a3b8;
+  --zx-borde: #2b3652;
+  --zx-blanco: #182338;
+  --zx-borde-fuerte: #4a5a80;
+}
+html[data-tema="oscuro"] #zx-encabezado { background: #101a33; box-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+html[data-tema="oscuro"] .zx-header-logo { border-color: #2b3652; }
+html[data-tema="oscuro"] .zx-menu-desplegable { background: var(--zx-blanco); border-color: var(--zx-borde); }
+html[data-tema="oscuro"] .zx-mensaje-ok { background: #103622; }
+html[data-tema="oscuro"] .zx-mensaje-error { background: #3a1616; }
+html[data-tema="oscuro"] .zx-mensaje-info { background: #14264d; color: #bfdbfe; }
+html[data-tema="oscuro"] .zx-campo input,
+html[data-tema="oscuro"] .zx-campo select,
+html[data-tema="oscuro"] .zx-campo textarea,
+html[data-tema="oscuro"] .zx-textarea-inline,
+html[data-tema="oscuro"] .zx-subtabla input {
+  background: var(--zx-fondo);
+  color: var(--zx-texto);
+}
+html[data-tema="oscuro"] .zx-login-tarjeta { background: var(--zx-blanco); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--zx-fondo);
+  color: var(--zx-texto);
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  min-height: 100vh;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+a { color: var(--zx-secundario); }
+
+/* ---------- Encabezado (diseño "píldora", ronda 18) ----------
+   Barra clara con el logo a la izquierda, las pantallas dentro de una cápsula al centro (con el
+   botón de acción de la pantalla al final de la cápsula) y modo noche + usuario a la derecha. */
+#zx-encabezado {
+  background: var(--zx-blanco);
+  color: var(--zx-texto);
+  border-bottom: 1px solid var(--zx-borde);
+  box-shadow: 0 2px 10px rgba(13, 24, 168, 0.06);
+  position: relative;
+  z-index: 40;
+}
+.zx-header-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 10px clamp(16px, 3vw, 40px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+.zx-header-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.zx-header-logo {
+  width: 42px;
+  height: 42px;
+  padding: 2px;
+  background: #fff;
+  border: 1px solid var(--zx-borde);
+  border-radius: 10px;
+  display: block;
+  object-fit: contain;
+  flex: none;
+}
+.zx-header-textos { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.zx-header-titulo { font-size: 1.02rem; font-weight: 700; color: var(--zx-primario); white-space: nowrap; }
+.zx-header-subtitulo { font-size: 0.75rem; color: var(--zx-texto-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Cápsula de pantallas */
+.zx-pildora {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  gap: 2px;
+  background: var(--zx-fondo-azul);
+  border-radius: 999px;
+  padding: 4px;
+}
+.zx-pildora-item {
+  color: var(--zx-primario);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zx-pildora-item:hover { background: rgba(13, 24, 168, 0.1); }
+html[data-tema="oscuro"] .zx-pildora-item:hover { background: rgba(255, 255, 255, 0.1); }
+.zx-pildora-item.zx-nav-activo,
+.zx-pildora-item.zx-nav-activo:hover {
+  background: var(--zx-primario);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(13, 24, 168, 0.3);
+}
+/* Botón de acción de la pantalla ("Nueva queja", "Folio sin queja"), dentro de la cápsula */
+.zx-pildora-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--zx-secundario);
+  color: #fff;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  padding: 7px 15px;
+  margin-left: 6px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zx-pildora-accion:hover { filter: brightness(0.93); }
+.zx-pildora-icono { font-size: 0.85rem; line-height: 1; }
+
+/* ---------- Menús desplegables (usuario y Administración) ---------- */
+.zx-menu-contenedor { position: relative; }
+.zx-btn-usuario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--zx-borde);
+  border-radius: 999px;
+  padding: 3px 12px 3px 3px;
+  color: var(--zx-texto);
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.25;
+}
+.zx-btn-usuario:hover { background: var(--zx-fondo-azul); }
+.zx-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--zx-primario);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.zx-usuario-nombre { font-size: 0.84rem; font-weight: 600; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zx-usuario-flecha { font-size: 0.75rem; opacity: 0.7; }
+.zx-header-derecha { display: flex; align-items: center; gap: 12px; justify-content: flex-end; }
+
+/* Interruptor sol/luna del modo noche */
+.zx-interruptor-tema {
+  position: relative;
+  width: 58px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--zx-borde);
+  background: var(--zx-fondo-azul);
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+  font-family: inherit;
+}
+.zx-interruptor-tema:hover { filter: brightness(0.96); }
+.zx-interruptor-icono {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.zx-icono-sol { left: 7px; }
+.zx-icono-luna { right: 7px; }
+.zx-interruptor-bola {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--zx-primario);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  transition: transform 0.18s ease;
+}
+.zx-interruptor-tema[aria-checked="true"] .zx-interruptor-bola { transform: translateX(28px); }
+.zx-interruptor-tema:focus-visible { outline: 2px solid var(--zx-secundario); outline-offset: 2px; }
+.zx-menu-desplegable {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--zx-blanco);
+  color: var(--zx-texto);
+  border: 1px solid var(--zx-borde);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+  min-width: 190px;
+  padding: 6px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.zx-menu-desplegable.zx-menu-izquierda { right: auto; left: 50%; transform: translateX(-50%); }
+.zx-menu-rol { font-size: 0.74rem; color: var(--zx-texto-suave); padding: 6px 10px 8px; border-bottom: 1px solid var(--zx-borde); margin-bottom: 2px; }
+.zx-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.88rem;
+  text-decoration: none;
+  color: var(--zx-texto);
+}
+.zx-menu-item:hover { background: var(--zx-fondo-azul); color: var(--zx-primario); }
+.zx-menu-item-activo { background: var(--zx-fondo-azul); color: var(--zx-primario); font-weight: 600; }
+.zx-menu-item-peligro { color: var(--zx-peligro); }
+.zx-menu-item-peligro:hover { background: #fee2e2; color: var(--zx-peligro); }
+
+/* Pantallas medianas: se oculta el nombre junto al avatar para que la cápsula de un Admin (la más larga) quepa en una línea. */
+@media (max-width: 1360px) and (min-width: 1001px) {
+  .zx-usuario-nombre { display: none; }
+  .zx-btn-usuario { padding-right: 8px; }
+}
+
+@media (max-width: 1000px) {
+  .zx-header-inner { grid-template-columns: 1fr auto; }
+  .zx-pildora { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; border-radius: 18px; }
+  .zx-usuario-nombre { display: none; }
+  .zx-btn-usuario { padding-right: 8px; }
+}
+
+/* ---------- Contenedor general ---------- */
+.zx-contenedor {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 40px) 60px;
+}
+
+.zx-tarjeta {
+  background: var(--zx-blanco);
+  border: 1px solid var(--zx-borde);
+  border-radius: var(--zx-radio);
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.zx-tarjeta h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+  color: var(--zx-primario);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zx-contador {
+  background: var(--zx-fondo-azul);
+  color: var(--zx-primario);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* ---------- Formularios ---------- */
+.zx-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.zx-campo { display: flex; flex-direction: column; gap: 6px; }
+.zx-campo label { font-size: 0.85rem; font-weight: 600; color: var(--zx-texto-suave); }
+.zx-campo label .req, .req { color: var(--zx-peligro); }
+.zx-campo input, .zx-campo select, .zx-campo textarea {
+  border: 1px solid var(--zx-borde);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--zx-texto);
+}
+.zx-campo textarea { resize: vertical; min-height: 70px; }
+.zx-campo input:focus, .zx-campo select:focus, .zx-campo textarea:focus {
+  outline: none;
+  border-color: var(--zx-secundario);
+  box-shadow: 0 0 0 3px rgba(34, 126, 246, 0.15);
+}
+.zx-ancho-completo { grid-column: 1 / -1; }
+
+/* ---------- Botones ---------- */
+.zx-btn {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.zx-btn:hover { filter: brightness(0.93); }
+.zx-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.zx-btn-primario { background: var(--zx-primario); color: #fff; }
+.zx-btn-secundario { background: var(--zx-secundario); color: #fff; }
+.zx-btn-exito { background: var(--zx-exito); color: #fff; }
+.zx-btn-peligro { background: var(--zx-peligro); color: #fff; }
+.zx-btn-ghost { background: rgba(255,255,255,0.12); color: #fff; }
+.zx-btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+/* ---------- Listas / bandejas ---------- */
+.zx-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--zx-borde);
+}
+.zx-fila:last-child { border-bottom: none; }
+.zx-fila-info { display: flex; flex-direction: column; gap: 3px; }
+.zx-fila-folio { font-weight: 700; color: var(--zx-primario); }
+/* Ronda 8 (8 de octubre de 2026): el botón "Ver detalles" vuelve a cada fila y el título
+   (folio · cliente) es otra vez texto simple. */
+.zx-btn-detalle { background: transparent; border: 1px solid var(--zx-borde); color: var(--zx-texto-suave); }
+.zx-btn-detalle:hover { border-color: var(--zx-secundario); color: var(--zx-secundario); }
+.zx-fila-meta { font-size: 0.82rem; color: var(--zx-texto-suave); }
+.zx-fila-acciones { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.zx-cronometro {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  background: var(--zx-fondo-azul);
+  color: var(--zx-primario);
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.zx-vacio { color: var(--zx-texto-suave); font-size: 0.9rem; padding: 10px 0; }
+
+/* ---------- Fila expandible (Tiempos de admin) ---------- */
+.zx-fila-expandible { border-bottom: 1px solid var(--zx-borde); }
+.zx-fila-expandible:last-child { border-bottom: none; }
+.zx-fila-expandible .zx-fila { border-bottom: none; }
+.zx-btn-expandir {
+  background: var(--zx-fondo-azul);
+  color: var(--zx-primario);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.zx-btn-expandir:hover { filter: brightness(0.95); }
+.zx-panel-tiempos {
+  padding: 4px 0 16px;
+}
+.zx-panel-tiempos .zx-linea-tiempo { margin-top: 6px; }
+.zx-etapa-actual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--zx-borde);
+}
+.zx-etapa-actual strong { color: var(--zx-primario); }
+
+.zx-textarea-inline {
+  width: 100%;
+  margin: 10px 0;
+  border: 1px solid var(--zx-borde);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-family: inherit;
+  min-height: 60px;
+}
+
+.zx-mensaje {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+.zx-mensaje-ok { background: #dcfce7; color: var(--zx-exito); }
+.zx-mensaje-error { background: #fee2e2; color: var(--zx-peligro); }
+.zx-mensaje-info { background: #dbeafe; color: #1e40af; }
+.zx-oculto { display: none !important; }
+
+/* ---------- Login ---------- */
+/* La página de login usa un layout de columna a pantalla completa (body.zx-pagina-login)
+   para que la tarjeta se centre en el espacio disponible y el pie de página (versión)
+   quede pegado abajo sin generar una barra de scroll extra. */
+body.zx-pagina-login {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.zx-login-envoltura {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.zx-login-tarjeta {
+  background: #fff;
+  border-radius: 14px;
+  padding: 36px 34px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 10px 30px rgba(13, 24, 168, 0.12);
+  border: 1px solid var(--zx-borde);
+}
+.zx-login-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 22px;
+}
+.zx-login-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+.zx-login-marca h1 { font-size: 1.2rem; margin: 0; color: var(--zx-texto); }
+.zx-login-tarjeta .zx-btn { width: 100%; margin-top: 6px; }
+.zx-login-sub { margin: 6px 0 0; color: var(--zx-texto-suave); font-size: 0.9rem; }
+.zx-login-tarjeta > .zx-login-sub { text-align: center; margin: 0 0 16px; }
+.zx-login-enlace { text-align: center; margin: 16px 0 0; font-size: 0.85rem; }
+.zx-login-enlace a { color: var(--zx-secundario); }
+.zx-btn-microsoft {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #fff; color: #2f2f2f; border: 1px solid #8c8c8c; font-weight: 600;
+}
+.zx-btn-microsoft:hover:not(:disabled) { background: #f3f3f3; }
+html[data-tema="oscuro"] .zx-btn-microsoft { background: #2f2f2f; color: #fff; border-color: #6b6b6b; }
+html[data-tema="oscuro"] .zx-btn-microsoft:hover:not(:disabled) { background: #3b3b3b; }
+
+/* Pantalla Usuarios */
+.zx-usuario-fila { align-items: center; gap: 12px; flex-wrap: wrap; }
+.zx-usuario-controles { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.zx-usuario-controles select { min-width: 150px; }
+.zx-etiqueta-pendiente { background: #fef3c7; color: #92400e; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 600; }
+html[data-tema="oscuro"] .zx-etiqueta-pendiente { background: #4a3a10; color: #fde68a; }
+.zx-subtitulo-lista { margin: 18px 0 6px; font-size: 0.95rem; color: var(--zx-texto-suave); }
+
+.zx-selector-pantalla { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+.zx-bloqueo {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 20px;
+}
+
+footer.zx-pie {
+  text-align: center;
+  color: var(--zx-texto-suave);
+  font-size: 0.78rem;
+  padding: 20px;
+}
+
+/* ---------- Dictamen: formulario estructurado ---------- */
+.zx-dictamen-form { margin-top: 12px; }
+.zx-dictamen-seccion { margin-top: 16px; }
+.zx-dictamen-seccion > label,
+.zx-dictamen-seccion > .zx-etiqueta-seccion {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--zx-texto-suave);
+  margin-bottom: 6px;
+}
+.zx-radio-grupo { display: flex; gap: 18px; align-items: center; }
+.zx-radio-grupo label { display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 0.92rem; cursor: pointer; }
+
+.zx-subtabla { display: flex; flex-direction: column; gap: 8px; }
+.zx-subtabla-fila { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+.zx-subtabla-fila.zx-subtabla-3 { grid-template-columns: 1.3fr 1fr 140px auto; }
+.zx-subtabla input {
+  border: 1px solid var(--zx-borde);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  width: 100%;
+}
+.zx-subtabla input[type="checkbox"] { width: auto; padding: 0; margin: 0; }
+.zx-medida-fecha { display: flex; flex-direction: column; gap: 4px; }
+.zx-sin-fecha { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 500; cursor: pointer; color: var(--zx-texto-suave); }
+.zx-medida-comentario { grid-column: 1 / -1; min-height: 56px; }
+.zx-chip-adjunto.zx-chip-con-comentario { flex-direction: column; align-items: stretch; gap: 6px; }
+.zx-chip-linea { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.zx-chip-comentario { width: 100%; border: 1px solid var(--zx-borde); border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 0.85rem; }
+.zx-adjunto-comentario { font-size: 0.8rem; font-style: italic; color: var(--zx-texto-suave); white-space: normal; overflow-wrap: anywhere; }
+.zx-btn-quitar-fila {
+  background: transparent;
+  border: 1px solid var(--zx-borde);
+  color: var(--zx-peligro);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.zx-btn-agregar-fila {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px dashed var(--zx-secundario);
+  color: var(--zx-secundario);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+/* ---------- Modal de detalle de queja ---------- */
+.zx-modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  z-index: 100;
+  overflow-y: auto;
+}
+.zx-modal {
+  background: var(--zx-blanco);
+  color: var(--zx-texto);
+  border-radius: 14px;
+  max-width: 640px;
+  width: 100%;
+  padding: 26px 28px 28px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+.zx-modal-cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.zx-modal-cabecera h2 { margin: 0; color: var(--zx-primario); font-size: 1.15rem; }
+.zx-modal-cerrar {
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--zx-texto-suave);
+  padding: 2px 6px;
+}
+.zx-detalle-estado {
+  display: inline-block;
+  margin: 6px 0 18px;
+  background: var(--zx-fondo-azul);
+  color: var(--zx-primario);
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+/* Cuando el estado va dentro del <h2> del detalle (detalle-queja.html, ver "Página de detalle
+   de queja" más abajo) no le hace falta el margen pensado para el modal viejo. */
+.zx-tarjeta h2 .zx-detalle-estado { margin: 0; }
+.zx-detalle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; margin-bottom: 6px; }
+.zx-detalle-dato { font-size: 0.88rem; }
+.zx-detalle-dato span { display: block; color: var(--zx-texto-suave); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
+.zx-detalle-seccion { margin-top: 18px; border-top: 1px solid var(--zx-borde); padding-top: 14px; }
+.zx-detalle-seccion h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--zx-primario); }
+.zx-linea-tiempo { display: flex; flex-direction: column; gap: 10px; }
+.zx-linea-tiempo-item { display: flex; gap: 10px; font-size: 0.85rem; }
+.zx-linea-tiempo-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--zx-secundario); margin-top: 6px; flex: none; }
+.zx-linea-tiempo-texto strong { display: block; }
+.zx-linea-tiempo-texto span.zx-lt-meta { color: var(--zx-texto-suave); font-size: 0.78rem; }
+/* ---------- Galería de adjuntos del detalle: imagen completa (sin recortar) para fotos, ícono
+   para el resto (PDF, video, etc.), y descarga individual por archivo — 30 de septiembre de 2026,
+   séptima ronda del día. Reemplaza la lista de una sola columna con ícono + nombre + botón. */
+.zx-galeria-adjuntos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+.zx-adjunto-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--zx-borde);
+  border-radius: 10px;
+}
+.zx-adjunto-vista {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  background: var(--zx-fondo-azul);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.zx-adjunto-vista-imagen { cursor: zoom-in; }
+.zx-adjunto-imagen { max-width: 100%; max-height: 100%; object-fit: contain; }
+.zx-adjunto-icono { font-size: 2.6rem; line-height: 1; }
+.zx-adjunto-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.zx-adjunto-nombre { font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Selector de archivos (botón + chips con ícono) ---------- */
+.zx-lista-adjuntos { display: flex; flex-direction: column; gap: 8px; }
+.zx-chip-adjunto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  border: 1px solid var(--zx-borde);
+  border-radius: 8px;
+  background: var(--zx-fondo-azul);
+}
+.zx-chip-icono { font-size: 1.1rem; flex: none; }
+.zx-chip-nombre {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zx-chip-tamano { color: var(--zx-texto-suave); font-size: 0.78rem; flex: none; }
+
+/* ---------- Responsivo (30 de septiembre de 2026, cuarta ronda del día) ----------
+   Antes, .zx-header-inner y .zx-contenedor tenían un max-width fijo de 1100px,
+   así que en monitores anchos quedaba mucho espacio vacío a los lados. Ahora
+   usan hasta 1600px (ver arriba) para aprovechar mejor las pantallas grandes,
+   y aquí se ajusta la vista para pantallas angostas (tablet/celular), donde antes
+   no había ningún @media: las filas de las bandejas, las filas repetibles del
+   dictamen y los pop ups se reacomodan en vez de solo achicarse. */
+@media (max-width: 720px) {
+  .zx-tarjeta { padding: 16px 16px; }
+  .zx-fila {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .zx-fila-acciones {
+    justify-content: flex-start;
+  }
+  .zx-fila-acciones .zx-btn {
+    flex: 1 1 auto;
+  }
+  .zx-modal-fondo { padding: 20px 8px; }
+  .zx-modal { padding: 20px 18px 22px; }
+  .zx-subtabla-fila,
+  .zx-subtabla-fila.zx-subtabla-3 {
+    grid-template-columns: 1fr;
+  }
+  .zx-btn-quitar-fila { justify-self: flex-end; }
+}
+
+@media (max-width: 480px) {
+  .zx-header-titulo { font-size: 0.95rem; }
+  .zx-login-tarjeta { padding: 28px 22px; }
+}
+
+/* ---------- Página de detalle de queja y página de "Quejas cerradas" — 30 de septiembre de
+   2026, sexta ronda del día. Antes "Ver detalles" abría un pop up y las quejas cerradas se
+   pintaban dentro de cada pantalla; ahora son dos páginas aparte (detalle-queja.html y
+   quejas-cerradas.html), así que hace falta un enlace para volver a la pantalla de donde se
+   venía. ---------- */
+.zx-enlace-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0 0 14px;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--zx-secundario);
+  cursor: pointer;
+  text-decoration: none;
+}
+.zx-enlace-volver:hover { text-decoration: underline; }
+
+
+/* ---------- Roles y permisos por pantalla (ronda 11) ---------- */
+body.zx-solo-lectura .zx-fila-acciones button:not([data-accion="exportar_pdf"]),
+body.zx-solo-lectura .zx-pildora-accion { display: none !important; }
+.zx-aviso-lectura { background: #dbeafe; color: #1e40af; padding: 8px 20px; font-size: 0.85rem; text-align: center; }
+html[data-tema="oscuro"] .zx-aviso-lectura { background: #14264d; color: #bfdbfe; }
+
+.zx-rol-tarjeta { border: 1px solid var(--zx-borde); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+.zx-rol-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.zx-rol-cabecera strong { font-size: 1rem; }
+.zx-rol-etiqueta { font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: var(--zx-borde); color: var(--zx-texto-suave); }
+.zx-rol-pantallas { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0; }
+.zx-rol-pantallas label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; }
+.zx-rol-pantallas input { width: auto; }
+.zx-rol-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Página de tiempos (ronda 11) ---------- */
+.zx-tabla-tiempos-envoltura { overflow-x: auto; margin-top: 12px; }
+.zx-tabla-tiempos { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.zx-tabla-tiempos th, .zx-tabla-tiempos td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--zx-borde); white-space: nowrap; }
+.zx-tabla-tiempos th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--zx-texto-suave); position: sticky; top: 0; background: var(--zx-blanco); }
+.zx-tabla-tiempos td.zx-t-vacio { color: var(--zx-texto-suave); }
+.zx-tabla-tiempos td.zx-t-curso { color: var(--zx-secundario); font-weight: 600; }
+.zx-tabla-tiempos td.zx-t-total { font-weight: 700; }
+.zx-tabla-tiempos .zx-t-folio { font-weight: 700; color: var(--zx-primario); }
+.zx-tabla-tiempos .zx-t-folio a { color: var(--zx-primario); text-decoration: underline; text-underline-offset: 2px; }
+.zx-tabla-tiempos .zx-t-folio a:hover { color: var(--zx-secundario); }
+.zx-filtros-tiempos { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.zx-filtros-tiempos input, .zx-filtros-tiempos select { width: auto; min-width: 180px; }
+
+#zx-form-login { margin-top: 14px; }
+
+/* Edición del nombre en Usuarios */
+.zx-input-nombre { min-width: 240px; max-width: 100%; padding: 7px 10px; border: 1px solid var(--zx-borde); border-radius: 8px; font: inherit; background: var(--zx-blanco); color: var(--zx-texto); }
+
+
+/* ---------- Ronda 18 (30 de noviembre de 2026) ---------- */
+/* Bandejas de Calidad y CEDIS: cada proceso se distingue claramente del siguiente (borde, franja azul a la izquierda y más espacio entre tarjetas). */
+.zx-tarjeta.zx-bandeja {
+  border: 1.5px solid var(--zx-borde-fuerte);
+  border-left: 7px solid var(--zx-primario);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+  margin-bottom: 30px;
+}
+.zx-tarjeta.zx-bandeja h2 {
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--zx-borde-fuerte);
+  margin-bottom: 4px;
+}
+/* Lista de Comercial: línea de separación más notoria entre quejas */
+.zx-lista-fuerte .zx-fila { border-bottom: 2px solid var(--zx-borde-fuerte); }
+.zx-lista-fuerte .zx-fila:last-child { border-bottom: none; }
+/* Segunda línea de una fila: texto de apoyo y "Ver detalles" juntos, debajo del título */
+.zx-fila-meta-acciones { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+
+/* Ventana de confirmación (auth-guard.js · confirmarAccion): va por encima de cualquier otro pop up */
+.zx-modal-confirmar-fondo { z-index: 300; align-items: center; }
+.zx-modal-confirmar { max-width: 440px; }
+.zx-confirmar-texto { margin: 8px 0 0; line-height: 1.5; color: var(--zx-texto); }
+.zx-confirmar-botones { justify-content: flex-end; margin-top: 20px; }
+
+/* Página Nueva queja */
+.zx-contenedor-formulario { max-width: 980px; padding-bottom: 110px; }
+.zx-titulo-pagina { margin: 0 0 14px; font-size: 1.35rem; color: var(--zx-primario); }
+.zx-barra-guardar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px clamp(16px, 3vw, 40px);
+  background: var(--zx-blanco);
+  border-top: 1px solid var(--zx-borde-fuerte);
+  box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+}
+.zx-barra-guardar .zx-btn { padding: 9px 22px; text-decoration: none; }
+
+/* ---------- Pantalla Gráficas (ronda 18) ---------- */
+.zx-aviso-ejemplo { background: #fef9c3; color: #713f12; border: 1px solid #fde047; border-radius: 10px; padding: 10px 16px; margin-bottom: 18px; font-size: 0.9rem; }
+html[data-tema="oscuro"] .zx-aviso-ejemplo { background: #3a3210; color: #fde68a; border-color: #854d0e; }
+.zx-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.zx-kpi { background: var(--zx-blanco); border: 1px solid var(--zx-borde); border-top: 4px solid var(--zx-primario); border-radius: var(--zx-radio); padding: 14px 18px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+.zx-kpi-titulo { font-size: 0.82rem; color: var(--zx-texto-suave); font-weight: 600; }
+.zx-kpi-valor { font-size: 2rem; font-weight: 700; color: var(--zx-primario); line-height: 1.15; margin: 2px 0; }
+.zx-kpi-ant { font-size: 0.8rem; color: var(--zx-texto-suave); }
+.zx-kpi-delta { font-size: 0.88rem; font-weight: 700; margin-top: 2px; }
+.zx-kpi-mejora { color: var(--zx-exito); }
+.zx-kpi-deterioro { color: var(--zx-peligro); }
+.zx-kpi-neutral { color: var(--zx-primario); }
+.zx-graficas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.zx-graficas-grid .zx-tarjeta { margin-bottom: 0; }
+.zx-grafica-ancha { grid-column: 1 / -1; }
+.zx-grafica-sub { font-size: 0.78rem; font-weight: 400; color: var(--zx-texto-suave); }
+.zx-grafica-caja { position: relative; height: 300px; }
+.zx-nota-metodologica { margin-top: 22px; background: var(--zx-fondo-azul); border-left: 4px solid var(--zx-primario); border-radius: 4px; padding: 12px 16px; font-size: 0.85rem; color: var(--zx-texto); }
+@media (max-width: 900px) { .zx-graficas-grid { grid-template-columns: 1fr; } }
+
+/* Gráficas: filtros */
+.zx-filtros-graficas-tarjeta { margin-bottom: 18px; }
+.zx-filtros-graficas { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.zx-filtros-graficas label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; font-weight: 600; color: var(--zx-texto-suave); }
+.zx-filtros-graficas select { min-width: 150px; max-width: 230px; width: auto; font-weight: 400; }
+
+/* Administrador: espacio en Supabase */
+.zx-espacio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 12px; }
+.zx-espacio-titulo { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.9rem; }
+.zx-espacio-titulo span { color: var(--zx-texto-suave); }
+.zx-barra-espacio { height: 14px; border-radius: 999px; background: var(--zx-fondo-azul); overflow: hidden; }
+.zx-barra-espacio-relleno { height: 100%; border-radius: 999px; background: var(--zx-primario); }
+.zx-barra-espacio-relleno.zx-barra-aviso { background: #d97706; }
+.zx-barra-espacio-relleno.zx-barra-peligro { background: var(--zx-peligro); }
+.zx-espacio-bloque .zx-fila-meta { margin-top: 6px; }
+@media (max-width: 900px) { .zx-espacio-grid { grid-template-columns: 1fr; } }
+
+
+/* ---------- Ronda 21 (2 de diciembre de 2026): Bitácora ---------- */
+.zx-filtro-fecha { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--zx-texto-suave); }
+.zx-filtro-fecha input { min-width: 0; }
+.zx-tabla-bitacora td.zx-bit-resumen { white-space: normal; min-width: 280px; max-width: 520px; }
+.zx-bitacora-mas { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.zx-etq-accion { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--zx-fondo-azul); color: var(--zx-primario); }
+.zx-accion-crear { background: #dcfce7; color: #166534; }
+.zx-accion-eliminar { background: #fee2e2; color: #991b1b; }
+.zx-bit-detalle td { background: var(--zx-fondo-azul); white-space: normal; }
+.zx-bit-detalle pre { margin: 0; font: 0.78rem/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; color: var(--zx-texto); }
+
+/* ---------- Pantalla Correos (ronda 23) ---------- */
+.zx-correo-aviso { padding: 14px 0; border-bottom: 1px solid var(--zx-borde); display: grid; gap: 10px; }
+.zx-correo-aviso:last-child { border-bottom: none; }
+.zx-correo-lista { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.zx-correo-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--zx-fondo-azul); color: var(--zx-primario); border-radius: 999px; padding: 4px 6px 4px 12px; font-size: 0.85rem; font-weight: 600; }
+.zx-correo-chip button { border: none; background: transparent; color: inherit; cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0 6px; border-radius: 50%; }
+.zx-correo-chip button:hover { background: rgba(0, 0, 0, 0.12); }
+.zx-correo-alta { display: flex; gap: 8px; flex-wrap: wrap; }
+.zx-correo-alta input { padding: 8px 10px; border: 1px solid var(--zx-borde-fuerte, #cbd5e1); border-radius: 8px; font: inherit; background: var(--zx-blanco); color: inherit; }
+.zx-correo-alta input[data-correo] { flex: 1 1 260px; min-width: 220px; }
+.zx-correo-alta input[data-nombre] { flex: 0 1 200px; }
+.zx-correo-chip-fijo { padding-right: 12px; background: var(--zx-fondo); color: var(--zx-texto-suave); border: 1px solid var(--zx-borde); }

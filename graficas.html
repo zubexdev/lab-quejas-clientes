@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>(function(){try{if(localStorage.getItem('zx-tema')==='oscuro')document.documentElement.setAttribute('data-tema','oscuro');}catch(e){}})();</script>
+<title>Quejas de Clientes — Gráficas</title>
+<link rel="icon" href="assets/img/logo-zx.png" />
+<link rel="stylesheet" href="assets/css/estilos.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header id="zx-encabezado"></header>
+
+  <main class="zx-contenedor">
+    <div id="zx-mensaje" class="zx-mensaje zx-oculto"></div>
+
+    <div class="zx-tarjeta zx-filtros-graficas-tarjeta">
+      <div class="zx-filtros-graficas">
+        <label>Año<select id="f-anio"></select></label>
+        <label>Mes<select id="f-mes"></select></label>
+        <label>Tipo de queja<select id="f-tipo"></select></label>
+        <label>Cliente<select id="f-cliente"></select></label>
+        <label>Persona que levantó la queja<select id="f-persona"></select></label>
+        <label>Defecto<select id="f-defecto"></select></label>
+        <label>Etapa<select id="f-etapa"></select></label>
+        <button type="button" id="f-restablecer" class="zx-btn zx-btn-sm">Restablecer filtros</button>
+      </div>
+      <p class="zx-fila-meta" style="margin:10px 0 0;">Año y mes empiezan en el actual. Da clic en una barra de Quejas por mes, por etapa, por tipo, clientes o defectos para filtrar; vuelve a dar clic en la misma barra para quitar ese filtro.</p>
+    </div>
+
+    <div class="zx-kpis" id="zx-kpis"></div>
+
+    <div class="zx-graficas-grid">
+      <div class="zx-tarjeta zx-grafica-tarjeta zx-grafica-ancha">
+        <h2>Quejas por mes <span class="zx-grafica-sub">Del año elegido</span></h2>
+        <div class="zx-grafica-caja"><canvas id="g-mes"></canvas></div>
+      </div>
+      <div class="zx-tarjeta zx-grafica-tarjeta">
+        <h2>Quejas abiertas por etapa <span class="zx-grafica-sub">Dónde están hoy</span></h2>
+        <div class="zx-grafica-caja"><canvas id="g-etapa"></canvas></div>
+      </div>
+      <div class="zx-tarjeta zx-grafica-tarjeta">
+        <h2>Quejas por tipo <span class="zx-grafica-sub">Según los filtros</span></h2>
+        <div class="zx-grafica-caja"><canvas id="g-tipo"></canvas></div>
+      </div>
+      <div class="zx-tarjeta zx-grafica-tarjeta">
+        <h2>Clientes con más quejas <span class="zx-grafica-sub">Top 8, según los filtros</span></h2>
+        <div class="zx-grafica-caja"><canvas id="g-cliente"></canvas></div>
+      </div>
+      <div class="zx-tarjeta zx-grafica-tarjeta">
+        <h2>Defectos más frecuentes <span class="zx-grafica-sub">Top 10, según los filtros</span></h2>
+        <div class="zx-grafica-caja"><canvas id="g-defecto"></canvas></div>
+      </div>
+      <div class="zx-tarjeta zx-grafica-tarjeta">
+        <h2>Tiempo promedio por etapa <span class="zx-grafica-sub">Días</span></h2>
+        <div class="zx-grafica-caja"><canvas id="g-tiempo"></canvas></div>
+      </div>
+      <div class="zx-tarjeta zx-grafica-tarjeta">
+        <h2>Resultado del dictamen por mes <span class="zx-grafica-sub">Procede / no procede, del año elegido</span></h2>
+        <div class="zx-grafica-caja"><canvas id="g-dictamen"></canvas></div>
+      </div>
+    </div>
+
+    <div class="zx-nota-metodologica" id="zx-nota-metodologica"></div>
+  </main>
+
+  <footer class="zx-pie">Quejas de Clientes — Zubex</footer>
+
+  <script src="assets/js/vendor/chart.umd.js"></script>
+  <script type="module" src="assets/js/graficas.js"></script>
+</body>
+</html>
