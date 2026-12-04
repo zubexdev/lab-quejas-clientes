@@ -1,0 +1,5 @@
+# Falso positivo justificado: llave PUBLICABLE de Supabase (sb_publishable_...), publica por diseno.
+# Va dentro de la pagina web; lo que puede hacer lo limitan las politicas RLS de la base.
+# No es un secreto. Se reemplaza al reconstruir la app sobre la plantilla Zubex.
+# Triaje realizado el 2026-12-04 por Javier Leiva.
+faa2192c145fbb9bc2e0479364fcecd5385b94ff:assets/js/supabase-client.js:generic-api-key:6
