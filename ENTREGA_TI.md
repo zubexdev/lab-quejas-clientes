@@ -1,13 +1,13 @@
 # Entrega a TI
 
-> ESTADO: **subida de código heredado para resguardo y reconstrucción. NO es una solicitud de despliegue.** No se pide sandbox con datos reales.
+> ESTADO: aplicación en producción en https://qc.zubex.biz (GitHub Pages + Supabase, con autorización de TI). Este documento resume el proyecto; las desviaciones están en `DESVIACIONES.md`.
 
 ## Proyecto
 - Nombre y repositorio (`zubexdev/lab-...`): Quejas de Clientes — `zubexdev/lab-quejas-clientes`
 - Versión a desplegar (hash **completo** del commit o tag): no aplica (no se despliega esta versión)
 - Desarrollador(es) y responsable funcional: Felix Javier Leiva Trevino (j.leiva@zubex.com.mx) / responsable funcional POR CONFIRMAR
 - Contacto del desarrollador ante incidentes: j.leiva@zubex.com.mx
-- ¿Reconstruye una app que ya existía? sí: "Quejas de Clientes / ZX Procesos", hoy corre como sitio estático + Supabase (proyecto `Quejas-Clientes`), la mantiene Javi. Esta subida es la versión heredada; se reconstruirá sobre la plantilla.
+- ¿Reconstruye una app que ya existía? no (es la misma app en producción): "Quejas de Clientes / ZX Procesos", hoy corre como sitio estático + Supabase (proyecto `Quejas-Clientes`), la mantiene Javi.
 - ¿Lleva un contenedor Python además del de Node? no
 
 ## Qué hace la app
@@ -16,7 +16,7 @@
 - ¿Solo red interna, o debe verse desde Internet / por externos? Solo empleados; TI decide el alcance.
 
 ## Acceso y autenticación
-- Método: hoy Microsoft vía Supabase Auth (desviación D-07). En la reconstrucción: Entra ID (OIDC).
+- Método: hoy Microsoft vía Supabase Auth (desviación D-07). Se mantiene mientras TI autorice la arquitectura con Supabase.
 - Roles que necesita la app: admin, calidad, comercial, cedis, gerente comercial (se mapearán a roles/grupos de Entra ID).
 
 ## Datos reales
@@ -27,13 +27,13 @@
 
 ## Integraciones
 - SAP u otro sistema interno: no aplica
-- Correo saliente: sí, 4 avisos desde la plataforma (hoy modo simulado); en la reconstrucción desde la API con Microsoft Graph, a cargo de TI.
+- Correo saliente: sí, 4 avisos desde la plataforma (hoy modo simulado); el envío real lo definirá TI.
 
 ## Variables
-- Variables que entrega TI: no aplica en esta versión; para la reconstrucción: `M365_TENANT_ID`, `M365_CLIENT_ID`.
+- Variables que entrega TI: no aplica en esta versión; ninguna.
 - Confirmo que no hay más variables que las de `.env.example`: sí
 
 ## Revisión
 - `DESVIACIONES.md` actualizado: sí (D-01 a D-10)
-- Compuerta 1 de `STANDARD_CHECKLIST.md`: no aplica a código heredado; se llena en la reconstrucción.
+- Compuerta 1 de `STANDARD_CHECKLIST.md`: no aplica a un sitio estático con Supabase (ver DESVIACIONES.md).
 - Urgencia o fecha deseada: POR CONFIRMAR
