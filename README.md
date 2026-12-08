@@ -1,4 +1,4 @@
-> **Código heredado (v1.23.0).** Subido a `zubexdev` para resguardo y como base de la reconstrucción sobre la plantilla Zubex. Ver `PROYECTO.md` y `DESVIACIONES.md`. No contiene datos reales.
+> **En producción (v1.23.0):** https://qc.zubex.biz (GitHub Pages desde la rama `main` de `zubexdev/lab-quejas-clientes`). El repositorio es público: no contiene datos reales ni secretos. Ver `PROYECTO.md` y `DESVIACIONES.md` (D-11).
 
 # Quejas de Clientes — Zubex
 
@@ -39,7 +39,7 @@ SOLICITUD-CORREO.md      Borrador de la solicitud a TI para el registro de la ap
 DESVIACIONES.md          Desviaciones del estándar de TI (D-01 backend de correo en Supabase, D-02 Supabase como base)
 ```
 
-Es un sitio 100% estático: no necesita build ni servidor propio. Se puede publicar tal cual en GitHub Pages, Netlify, Vercel o cualquier hosting de archivos estáticos.
+Es un sitio 100% estático: no necesita build ni servidor propio. Se publica tal cual con GitHub Pages desde la rama `main` (archivo `CNAME` = `qc.zubex.biz`), en https://qc.zubex.biz. En Supabase, Authentication > URL Configuration debe tener como Site URL `https://qc.zubex.biz` y `https://qc.zubex.biz/**` en Redirect URLs.
 
 ## Base de datos (Supabase)
 

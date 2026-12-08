@@ -192,7 +192,7 @@ function pintarLista(contenedorId, contadorId, quejas, textoVacio) {
   }
 
   contenedor.innerHTML = quejas.map((q) => `
-    <div class="zx-fila-expandible" data-id="${q.id}" data-estado="${escaparHtml(q.estado)}" data-desde-activo="${q.tempo_activo_desde || ''}" data-etiqueta-activa="${escaparHtml(q.tempo_label_activo || '')}">
+    <div class="zx-fila-expandible" data-id="${q.id}" data-estado="${escaparHtml(q.estado)}" data-desde-activo="${escaparHtml(q.tempo_activo_desde || '')}" data-etiqueta-activa="${escaparHtml(q.tempo_label_activo || '')}">
       <div class="zx-fila">
         <div class="zx-fila-info">
           ${tituloQueja(q.folio, q.cliente)}
@@ -285,7 +285,7 @@ async function cargarTiemposDeQueja(id, panel, fila) {
   const etapaActual = (!esTerminal && desdeActivo) ? `
     <div class="zx-etapa-actual">
       <span>Etapa actual: <strong>${escaparHtml(etiquetaActiva || '—')}</strong></span>
-      <span class="zx-cronometro" data-desde="${desdeActivo}">${formatoDuracionFija(Date.now() - new Date(desdeActivo).getTime())}</span>
+      <span class="zx-cronometro" data-desde="${escaparHtml(desdeActivo)}">${formatoDuracionFija(Date.now() - new Date(desdeActivo).getTime())}</span>
     </div>` : '';
 
   panel.innerHTML = `<div class="zx-linea-tiempo">${lineaTiempo}</div>${etapaActual}`;
