@@ -1,20 +1,15 @@
 -- Ronda 24 (5 de diciembre de 2026) — v1.23.0.
 -- Correos: solo se envían avisos en 4 momentos, con destinatarios fijos:
---   1) Queja nueva (al registrarla)        → a.calidad@ y g.tavera@ (configurables en la pantalla Correos)
---   2) Dictamen ACEPTADO (espera de recolección) → auxcedis@ (configurable)
---   3) Material enviado a planta           → a.calidad@ y g.tavera@ (configurables)
+--   1) Queja nueva (al registrarla)        → destinatarios configurados en la pantalla Correos
+--   2) Dictamen ACEPTADO (espera de recolección) → destinatarios configurados en la pantalla Correos
+--   3) Material enviado a planta           → destinatarios configurados en la pantalla Correos
 --   4) Queja cerrada                       → únicamente a la persona que registró la queja
 -- Los demás avisos (nota de crédito creada, rechazos) ya no generan correo. Sin respaldo por área: si un aviso
 -- no tiene destinatarios configurados, queda "omitido".
 
--- 1) Destinatarios iniciales (no pisa lo que el Admin ya haya capturado) -----------------------------------------
-insert into public.correo_destinatarios (evento, correo, nombre) values
-  ('queja_nueva',             'a.calidad@zubex.com.mx', null),
-  ('queja_nueva',             'g.tavera@zubex.com.mx',  null),
-  ('en_espera_recoleccion',   'auxcedis@zubex.com.mx',  null),
-  ('material_enviado_planta', 'a.calidad@zubex.com.mx', null),
-  ('material_enviado_planta', 'g.tavera@zubex.com.mx',  null)
-on conflict (evento, correo) do nothing;
+-- 1) Destinatarios: ya no se siembran aquí (el repositorio es público; ver D-10). Se capturan en la pantalla Correos
+--    (solo Administrador). En la base de producción ya existen los de queja_nueva, en_espera_recoleccion y
+--    material_enviado_planta, por lo que esta migración no necesita volver a insertarlos.
 
 -- Los avisos que ya no se mandan no deben conservar destinatarios (evita confusión en la pantalla).
 delete from public.correo_destinatarios
